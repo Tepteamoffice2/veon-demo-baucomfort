@@ -1,0 +1,61 @@
+---
+import Section from "./Section.astro";
+import { sections, socials } from "../data/site";
+---
+<Section id="progress" rec="W-R014" class="progress">
+  <div class="container">
+    <div class="head">
+      <h2 id="progress-title">Хід будівництва Liberty Gardens</h2>
+      <time class="figure" datetime="2026-12-08">8&nbsp;грудня 2026</time>
+    </div>
+    <ol class="stairs" data-reveal>
+      {sections.map((s, i) => (
+        <li class="step" style={`--i:${i};--n:${i + 1}`}>
+          <div class="step__shape grow" aria-hidden="true">
+            {Array.from({ length: s.tiers }, (_, t) => <span class:list={["tier", { "tier--top": t === 0 }]}></span>)}
+          </div>
+          <span class="step__num figure" aria-hidden="true">{s.n}</span>
+          <div class="step__text">
+            <h3>Секція {s.n}</h3>
+            <p>{s.work}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="foot">
+      <p class="caption">Висота показує вид робіт: каркас, вікна, фасад. Це&nbsp;не&nbsp;відсоток готовності.</p>
+      <a class="link" href={socials.libertyInstagram} target="_blank" rel="noopener">Instagram Liberty Gardens</a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .progress { --tier: 60px; padding-block: var(--gap-section) var(--gap-section-wide); }
+  .head { display: grid; gap: var(--space-sm); }
+  .head time { color: var(--color-brand); }
+  /* Phone: a drawn staircase with section numbers, the works as a list under the ground line. */
+  .stairs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: calc(var(--tier) * 3) repeat(3, auto); margin-top: var(--space-xl); }
+  .stairs::after { content: ""; grid-area: 1 / 1 / 2 / -1; align-self: end; height: var(--ground); margin-bottom: calc(-1 * var(--ground)); background: var(--color-text); }
+  .step { display: contents; }
+  .step__shape { grid-area: 1 / var(--n); align-self: end; display: grid; }
+  .tier { height: var(--tier); border-top: var(--space-2xs) solid var(--color-bg); border-right: var(--space-2xs) solid var(--color-bg); background: var(--color-line); background-clip: padding-box; }
+  .step:last-of-type .tier { border-right: 0; }
+  .tier--top { background-color: var(--color-accent); border-top: 0; }
+  .step__num { position: relative; grid-area: 1 / var(--n); align-self: start; padding: var(--space-md); margin-top: calc(var(--tier) * (var(--n) - 1)); line-height: 1; color: var(--color-accent-ink); }
+  .step__text { grid-column: 1 / -1; grid-row: calc(var(--n) + 1); padding-block: var(--space-md); border-bottom: 1px solid var(--color-line); }
+  .step:first-of-type .step__text { margin-top: var(--space-sm); }
+  .step__text p { margin-top: var(--space-2xs); }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-xl); row-gap: var(--space-xs); margin-top: var(--space-md); }
+  @media (min-width: 40rem) {
+    .progress { --tier: 116px; }
+    .head { grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--space-xl); }
+    .stairs { grid-template-rows: calc(var(--tier) * 3); }
+    .step__num { display: none; }
+    .step__text { position: relative; grid-area: 1 / var(--n); align-self: start; margin-top: calc(var(--tier) * (var(--n) - 1)); padding: var(--space-md); border: 0; color: var(--color-accent-ink); line-height: 1.35; }
+    .step:first-of-type .step__text { margin-top: 0; }
+  }
+  @media (min-width: 64rem) {
+    .progress { --tier: 124px; }
+    .step__text { padding: var(--space-lg); }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import CallBar from "../components/CallBar.astro";
+import Hero from "../components/Hero.astro";
+import Liberty from "../components/Liberty.astro";
+import Progress from "../components/Progress.astro";
+import Crystal from "../components/Crystal.astro";
+import Documents from "../components/Documents.astro";
+import Company from "../components/Company.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import { organization } from "../data/site";
+---
+<Base
+  lang="uk"
+  title="Квартири в Івано-Франківську, апартаменти в Буковелі | BAU"
+  description="Квартири в ЖК Liberty Gardens на Селянській, 14 та апартаменти Crystal Hills у Поляниці від забудовника BAU Comfort. Площі, хід будівництва, документи"
+>
+  <script is:inline slot="head" type="application/ld+json" data-rec="SEO-R003" set:html={JSON.stringify(organization)} />
+  <Header slot="header" />
+  <Hero />
+  <Liberty />
+  <Progress />
+  <Crystal />
+  <Documents />
+  <Company />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

@@ -1,0 +1,40 @@
+---
+import Section from "./Section.astro";
+import { email, mailto, phone, places } from "../data/site";
+---
+<Section id="contacts" rec="W-R016" class="contacts">
+  <div class="container">
+    <h2 id="contacts-title">Зателефонуйте або завітайте в&nbsp;офіс</h2>
+    <a class="phone" href={phone.href}>{phone.full}</a>
+    <a class="mail" href={mailto()}>{email}</a>
+    <ul class="places">
+      {places.map((p) => (
+        <li>
+          <h3>{p.name}</h3>
+          <address>{p.lines.map((l, i) => <>{i > 0 && <br />}{l}</>)}</address>
+          <a class="link" href={p.map} target="_blank" rel="noopener" aria-label={`Відкрити на карті: ${p.name}`}>Відкрити на&nbsp;карті</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .contacts { --color-link: var(--color-accent-ink); padding-block: var(--gap-section) var(--space-2xl); background: var(--color-accent); color: var(--color-accent-ink); }
+  .phone { display: block; width: fit-content; margin-top: var(--space-lg); padding-block: var(--space-xs); font: 700 var(--text-phone)/1 var(--font-display); letter-spacing: -.015em; text-decoration: none; white-space: nowrap; }
+  .phone:hover { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+  .phone:active, .mail:active { transform: translateY(1px); }
+  .mail { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-xs); font: 700 clamp(1.375rem, 6vw, 1.75rem)/1.1 var(--font-display); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+  .mail:hover { text-decoration-thickness: 3px; }
+  .places { display: grid; margin-top: var(--space-2xl); border-top: var(--ground) solid currentColor; }
+  .places li { padding-block: var(--space-md); }
+  .places li + li { border-top: 1px solid currentColor; }
+  address { margin-top: var(--space-xs); }
+  @media (min-width: 40rem) {
+    .places { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
+    .places h3 { font-size: 1.75rem; }
+    .places li { padding-top: var(--space-lg); }
+    .places li + li { border-top: 0; }
+  }
+  @media (min-width: 64rem) { .places h3 { font-size: var(--text-figure); } .places { margin-top: var(--space-3xl); } }
+</style>

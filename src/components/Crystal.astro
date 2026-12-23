@@ -1,0 +1,101 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import pool from "../assets/crystal-pool.jpg";
+import interior from "../assets/crystal-interior.jpg";
+import { mailto, phone, suites } from "../data/site";
+---
+<Section id="crystal" rec="W-R011" class="crystal on-dark">
+  <figure class="wide">
+    <Picture src={pool} formats={["avif", "webp"]} widths={[640, 960, 1440, 2025]} sizes="(min-width: 120rem) 1920px, (min-width: 40rem) 100vw, 240vw" quality={58} alt="Crystal Hills, тераса з басейном уздовж кам’яних веж і лісистий схил, візуалізація" loading="lazy" decoding="async" />
+    <figcaption class="caption container">Візуалізація</figcaption>
+  </figure>
+  <div class="container">
+    <div class="head">
+      <h2 id="crystal-title">Апартаменти в&nbsp;Буковелі від&nbsp;27 до&nbsp;127&nbsp;м²</h2>
+      <p>Crystal Hills, Поляниця, урочище Вишні</p>
+    </div>
+    <ul class="scale" data-reveal>
+      {suites.map((s, i) => (
+        <li class="type" style={`--min:${s.min};--max:${s.max};--i:${i}`}>
+          <span class="type__name">{s.name}</span>
+          <span class="type__area"><span class="nw">{s.area}</span>{s.extra && <>, <span class="nw">{s.extra}</span></>}</span>
+          <span class="type__price figure">{s.price}<span class="per">/м²</span></span>
+          <span class="type__shape grow" aria-hidden="true"></span>
+        </li>
+      ))}
+    </ul>
+    <p class="caption">Ціни з&nbsp;сайту компанії, грудень 2026. <span class="tall">Висота стовпа</span><span class="long">Довжина смуги</span> відповідає площі, темніша частина — різниця між найменшою і&nbsp;найбільшою площею типу.</p>
+
+    <div class="detail">
+      <figure>
+        <Picture src={interior} formats={["avif", "webp"]} widths={[448, 672, 896]} sizes="(min-width: 64rem) 448px, (min-width: 40rem) 40vw, 100vw" quality={62} alt="Інтер’єр апартаментів Crystal Hills, стіл і крісла біля панорамного вікна, візуалізація" loading="lazy" decoding="async" />
+        <figcaption class="caption">Візуалізація</figcaption>
+      </figure>
+      <div class="permit">
+        <p class="permit__text">Дозвіл на&nbsp;будівництво <span class="nw">№&nbsp;ІУ012250327912</span>, статус «Діючий»</p>
+        <a class="link" href="#documents">Дані для перевірки</a>
+        <div class="actions">
+          <a class="btn" href={phone.href}><span>Зателефонувати</span><span>{phone.short}</span></a>
+          <a class="link" href={mailto("Crystal Hills")}>Написати листа</a>
+          <FutureLink>Сторінка Crystal Hills</FutureLink>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .crystal { --color-link: var(--color-bg); --note-bg: var(--color-bg); --note-ink: var(--color-text); padding-bottom: var(--gap-section-wide); background: var(--color-graphite); color: var(--color-bg); }
+  .caption { color: var(--color-on-graphite-2); }
+  .wide { max-width: 1920px; margin-inline: auto; }
+  .wide :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% 50%; max-height: calc(100svh - var(--header-h) - var(--bar-h, 64px) - 230px); }
+  .wide figcaption { margin-top: var(--space-sm); }
+  .head { display: grid; gap: var(--space-md); padding-top: var(--space-2xl); }
+  .head p { font-size: 1.25rem; line-height: 1.4; }
+
+  /* Phone: pillars lie down, type and price on one line, the bar under them. */
+  .scale { display: grid; gap: var(--space-lg); margin-block: var(--space-xl) var(--space-lg); }
+  .type { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-md); align-items: end; }
+  .type__name { font: 700 1.375rem/1.1 var(--font-display); }
+  .type__area { grid-row: 2; margin-top: var(--space-2xs); line-height: 1.35; }
+  .type__price { grid-area: 1 / 2 / 3 / 3; color: var(--color-amber); font-size: 1.625rem; line-height: 1.2; white-space: nowrap; }
+  .per { font-size: .6em; }
+  .type__shape { grid-column: 1 / -1; width: calc(var(--max) / 127 * 100%); height: var(--space-lg); margin-top: var(--space-sm); background: linear-gradient(to right, var(--color-amber) calc(var(--min) / var(--max) * 100%), var(--color-amber-dark) 0); transform-origin: 0 50%; }
+  .tall { display: none; }
+  @media (max-width: 63.99rem) and (prefers-reduced-motion: no-preference) {
+    :global(.js) .scale:not(:global(.is-visible)) .type__shape { transform: scaleX(0); }
+  }
+
+  .detail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); margin-top: var(--space-2xl); }
+  .detail :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .detail figcaption { margin-top: var(--space-sm); }
+  .permit__text { font: 700 var(--text-figure)/1.15 var(--font-display); text-wrap: balance; }
+  .permit > .link { margin-top: var(--space-sm); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-xl); row-gap: var(--space-sm); margin-top: var(--space-lg); }
+  @media (max-width: 39.99rem) { .actions .btn { width: 100%; } }
+
+  @media (min-width: 40rem) {
+    .wide :global(img) { aspect-ratio: 16 / 9; }
+    .detail { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: end; }
+    .permit { padding-bottom: calc(var(--text-small) * 1.4 + var(--space-sm)); }
+  }
+  @media (min-width: 64rem) {
+    .wide :global(img) { aspect-ratio: 2 / 1; max-height: min(760px, calc(100svh - var(--header-h) - 290px)); object-position: 50% 45%; }
+    .head { padding-top: var(--space-3xl); }
+    /* Six pillars on one ground line: price above, area and name below. */
+    .scale { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: auto auto auto; gap: 0 var(--gap); position: relative; margin-top: 0; }
+    .scale::after { content: ""; grid-area: 1 / 1 / 2 / -1; align-self: end; height: var(--ground); margin-bottom: calc(-1 * var(--ground)); background: var(--color-bg); }
+    .type { grid-row: 1 / 4; grid-column: calc(var(--i) + 1); grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; align-items: start; position: relative; }
+    .type__price { grid-area: 1 / 1; align-self: end; margin-bottom: calc(var(--max) * var(--m2) + var(--space-sm)); font-size: var(--text-figure); line-height: 1.1; }
+    .type__shape { grid-area: 1 / 1; align-self: end; width: 100%; height: calc(var(--max) * var(--m2)); margin: 0; background: linear-gradient(to top, var(--color-amber) calc(var(--min) / var(--max) * 100%), var(--color-amber-dark) 0); transform-origin: 50% 100%; }
+    .type__area { grid-area: 2 / 1; margin: 0; padding-top: var(--space-md); font-size: 1.25rem; }
+    .type__name { grid-area: 3 / 1; margin-top: var(--space-2xs); font: 400 var(--text-body)/1.35 var(--font-body); }
+    .tall { display: inline; }
+    .long { display: none; }
+    .detail { grid-template-columns: minmax(0, 448px) minmax(0, 1fr); column-gap: var(--space-3xl); margin-top: var(--gap-section); }
+    .permit__text { max-width: 22em; font-size: var(--text-figure); line-height: 1.15; }
+    .actions { margin-top: var(--space-2xl); }
+  }
+</style>

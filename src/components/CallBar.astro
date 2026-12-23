@@ -1,0 +1,15 @@
+---
+import { phone } from "../data/site";
+---
+<div class="bar" data-rec="W-R002">
+  <a href={phone.href}><span>Зателефонувати</span><span class="bar__num">{phone.short}</span></a>
+</div>
+
+<style>
+  .bar { position: fixed; inset: auto 0 0; z-index: var(--z-nav); border-top: var(--ground) solid var(--color-text); background: var(--color-accent); color: var(--color-accent-ink); padding-bottom: env(safe-area-inset-bottom); }
+  .bar a { display: flex; align-items: center; justify-content: space-between; min-height: calc(var(--bar-h) - var(--ground)); padding-inline: var(--space); font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .bar a:focus-visible { outline-offset: -6px; }
+  .bar a:active { background: var(--color-accent-hover); }
+  .bar__num { font: 700 1.375rem/1 var(--font-display); }
+  @media (min-width: 64rem) { .bar { display: none; } }
+</style>

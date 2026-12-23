@@ -1,0 +1,35 @@
+---
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/logo-dark.svg";
+import { socials } from "../data/site";
+---
+<footer class="footer">
+  <div class="container row">
+    <div class="who">
+      <a class="logo" href="#hero" aria-label="BAU Comfort, на початок сторінки"><img src={logo.src} width="179" height="57" alt="" /></a>
+      <p class="caption">ТОВ «БАУКОМФОРТ», код ЄДРПОУ 41191871</p>
+    </div>
+    <ul>
+      <li><a class="link" href={socials.instagram} target="_blank" rel="noopener">Instagram</a></li>
+      <li><a class="link" href={socials.facebook} target="_blank" rel="noopener">Facebook</a></li>
+    </ul>
+    <ul>
+      <li><FutureLink>Про компанію</FutureLink></li>
+      <li><FutureLink>Новини</FutureLink></li>
+      <li><FutureLink>Політика конфіденційності</FutureLink></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--space-xl); }
+  .row { display: grid; gap: var(--space-lg); }
+  .logo { display: inline-flex; align-items: center; min-height: 44px; }
+  .logo img { width: 119px; }
+  ul { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); }
+  @media (min-width: 64rem) {
+    .row { display: flex; align-items: end; justify-content: space-between; }
+    ul { flex-wrap: nowrap; white-space: nowrap; }
+  }
+  @media (min-width: 80rem) { .who { display: flex; align-items: center; column-gap: var(--space-lg); } }
+</style>

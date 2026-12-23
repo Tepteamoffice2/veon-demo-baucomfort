@@ -1,0 +1,9 @@
+---
+// Section shell: id from the veon-concept `sections` list, data-rec links to the audit recommendations.
+// `scope` carries the data-astro-cid-* attribute, so the caller's scoped styles reach the section itself.
+interface Props { id: string; rec?: string; class?: string; [scope: `data-astro-cid-${string}`]: unknown; }
+const { id, rec, class: cls, ...scope } = Astro.props;
+---
+<section id={id} data-rec={rec} class={cls} {...scope} aria-labelledby={`${id}-title`}>
+  <slot />
+</section>

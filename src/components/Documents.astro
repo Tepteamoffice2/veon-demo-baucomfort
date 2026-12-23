@@ -1,0 +1,53 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { documents, phone } from "../data/site";
+---
+<Section id="documents" rec="W-R020" class="documents">
+  <div class="container">
+    <h2 id="documents-title">Дані для перевірки забудовника</h2>
+    <dl>
+      {documents.map((d, i) => (
+        <div class="row" style={`--n:${i}`}>
+          <dt>{d.note}</dt>
+          <dd>
+            <span class="value" id={`doc-${i + 1}`}>{d.value}</span>
+            {d.copy && (
+              <button class="copy needs-js" type="button" data-copy={d.value} data-copy-from={`doc-${i + 1}`} aria-label={`Копіювати ${d.copy}`}>
+                <span class="copy__idle">Копіювати</span><span class="copy__done" aria-hidden="true">Скопійовано</span>
+              </button>
+            )}
+            {d.copy && <span class="visually-hidden" role="status"></span>}
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="ask">Документи щодо Liberty Gardens запитуйте за&nbsp;телефоном <a class="link nw" href={phone.href}>{phone.short}</a></p>
+    <div class="all"><FutureLink>Усі документи</FutureLink></div>
+  </div>
+</Section>
+
+<style>
+  .documents { padding-block: var(--gap-section-wide) var(--gap-section); }
+  dl { margin-top: var(--space-xl); }
+  .row { display: flex; flex-direction: column; gap: var(--space-xs); padding-block: var(--space-lg); border-top: 1px solid var(--color-line); }
+  dt { order: 2; }
+  dd { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-lg); }
+  .value { font: 700 clamp(2rem, 10vw, 2.75rem)/1.1 var(--font-display); color: var(--color-brand); user-select: all; }
+  .copy { display: inline-grid; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-brand); font: 600 var(--text-body)/1.2 var(--font-body); text-align: start; cursor: pointer; }
+  .copy > span { grid-area: 1 / 1; justify-self: start; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; transition: opacity 200ms var(--ease-out); }
+  .copy:hover > span { text-decoration-thickness: 3px; }
+  .copy:active { transform: translateY(1px); }
+  .copy__done, .copy:global(.is-done) .copy__idle { opacity: 0; }
+  .copy:global(.is-done) .copy__done { opacity: 1; text-decoration: none; }
+  .ask { margin-top: var(--space-md); }
+  .all { margin-top: var(--space-xs); }
+  @media (min-width: 64rem) {
+    dl { margin-top: var(--space-2xl); }
+    /* Each number steps to the right, like the towers going down the slope. */
+    .row { display: grid; grid-template-columns: minmax(0, 1fr) 380px; align-items: center; column-gap: var(--gap); margin-inline-start: calc(var(--n) * (100% + var(--gap)) / 12 * 1.5); padding-block: var(--space-xl); border-top: var(--ground) solid var(--color-text); }
+    dd { column-gap: var(--space-xl); }
+    .value { font-size: var(--text-h2); }
+    .ask, .all { margin-inline-start: calc(2 * (100% + var(--gap)) / 12 * 1.5); }
+  }
+</style>

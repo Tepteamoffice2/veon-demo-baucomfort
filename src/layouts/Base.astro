@@ -1,0 +1,56 @@
+---
+import "../styles/tokens.css";
+import "../styles/fonts.css";
+import "../styles/global.css";
+import displayFont from "@fontsource/fira-sans-condensed/files/fira-sans-condensed-cyrillic-700-normal.woff2?url";
+import bodyFont from "@fontsource/fira-sans/files/fira-sans-cyrillic-400-normal.woff2?url";
+import og from "../assets/og.jpg";
+import favicon from "../assets/favicon.png";
+
+interface Props { lang: string; title: string; description: string; canonical?: string; }
+const { lang, title, description, canonical } = Astro.props;
+// Social networks need an absolute address: build the published version with `--site https://…`.
+const ogImage = Astro.site ? new URL(og.src, Astro.site).href : og.src;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title data-rec="SEO-R001">{title}</title>
+    <meta name="description" data-rec="SEO-R001" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content="BAU Comfort" />
+    <meta property="og:image" content={ogImage} data-rec="SEO-R004" />
+    <meta property="og:image:width" content={String(og.width)} />
+    <meta property="og:image:height" content={String(og.height)} />
+    <meta property="og:image:alt" content="Квартири в Івано-Франківську та апартаменти в Буковелі, BAU Comfort" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#EEF3F5" />
+    <link rel="icon" type="image/png" href={favicon.src} />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">До змісту</a>
+    <slot name="header" />
+    <main id="main" tabindex="-1"><slot /></main>
+    <slot name="footer" />
+    <script>
+      import "../scripts/reveal.ts";
+      import "../scripts/nav.ts";
+      import "../scripts/copy.ts";
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  html, body { overflow-x: clip; }
+</style>

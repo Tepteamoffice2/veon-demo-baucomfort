@@ -1,0 +1,79 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import street from "../assets/liberty-street.jpg";
+import { flats, mailto, phone } from "../data/site";
+---
+<Section id="liberty" rec="W-R008" class="liberty">
+  <div class="container grid">
+    <h2 id="liberty-title">Три планування квартир на&nbsp;Селянській,&nbsp;14</h2>
+    <ul class="pillars" data-reveal>
+      {flats.map((f, i) => (
+        <li class="pillar" style={`--v:${f.area};--i:${i}`}>
+          <span class="pillar__shape grow" aria-hidden="true"></span>
+          <span class="figure pillar__area">{f.label}</span>
+          <span class="pillar__rooms">{f.rooms}</span>
+        </li>
+      ))}
+    </ul>
+    <figure class="view">
+      <Picture src={street} formats={["avif", "webp"]} widths={[480, 800, 1280]} sizes="(min-width: 80rem) 960px, (min-width: 64rem) 75vw, 100vw" quality={62} alt="Liberty Gardens уздовж вулиці Селянської, візуалізація" loading="lazy" decoding="async" />
+      <figcaption class="caption">Візуалізація</figcaption>
+    </figure>
+    <div class="notes">
+      <p>Це типи, позначені на&nbsp;сайті компанії як доступні, грудень 2026. Висота стовпа відповідає площі. Наявність і&nbsp;ціну уточнюйте телефоном.</p>
+      <p>Умови розтермінування залежать від об’єкта. Їх&nbsp;підкаже менеджер.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href={phone.href}><span>Зателефонувати</span><span>{phone.short}</span></a>
+      <a class="link" href={mailto("Liberty Gardens")}>Написати листа</a>
+      <FutureLink>Усі планування</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .liberty { padding-top: var(--gap-section); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-xs); align-items: end; margin-top: var(--space-xl); border-bottom: var(--ground) solid var(--color-text); }
+  .pillar { position: relative; display: flex; flex-direction: column; height: calc(var(--v) * var(--m2)); padding: var(--space-sm) var(--space-xs); color: var(--color-bg); }
+  .pillar__shape { position: absolute; inset: 0; background: var(--color-brand); }
+  .pillar__area, .pillar__rooms { position: relative; white-space: nowrap; }
+  .pillar__area { font-size: clamp(1.375rem, 6.4vw, 1.75rem); }
+  .pillar__rooms { margin-top: var(--space-2xs); font-size: var(--text-small); }
+  /* While a pillar is still growing its text is read on the page background, so it starts dark. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .pillar { transition: color var(--dur-micro) linear; transition-delay: calc(var(--i) * 60ms + var(--dur) * .45); }
+    :global(.js) .pillars:not(:global(.is-visible)) .pillar { color: var(--color-text); }
+  }
+  .view { margin-top: var(--space-2xl); }
+  .view :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 38% 50%; }
+  .view figcaption { margin-top: var(--space-sm); }
+  .notes { display: grid; gap: var(--space-sm); margin-top: var(--space-lg); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-xl); row-gap: var(--space-sm); margin-top: var(--space-xl); }
+  @media (max-width: 39.99rem) {
+    .notes { order: 1; }
+    .view { order: 2; }
+    .actions { order: 3; margin-top: var(--space-lg); }
+    .actions .btn { width: 100%; }
+  }
+  @media (min-width: 40rem) {
+    .pillars { column-gap: var(--gap); }
+    .pillar { padding: var(--space-md); }
+    .pillar__area { font-size: var(--text-figure); }
+    .view :global(img) { aspect-ratio: 16 / 9; }
+  }
+  @media (min-width: 64rem) {
+    /* Three pillars of at least 148px, the render on the same ground line. */
+    .grid { grid-template-columns: minmax(484px, 5fr) minmax(0, 8fr); column-gap: var(--space-2xl); }
+    h2 { grid-area: 1 / 1; align-self: start; }
+    .pillars { grid-area: 2 / 1; align-self: end; margin-top: var(--space-2xl); }
+    .view { grid-area: 1 / 2 / 3 / 3; display: grid; margin-top: 0; position: relative; border-bottom: var(--ground) solid var(--color-text); }
+    .view :global(picture) { position: absolute; inset: 0; }
+    .view :global(img) { height: 100%; aspect-ratio: auto; }
+    .view figcaption { position: absolute; top: calc(100% + var(--space-xs) + var(--ground)); margin: 0; }
+    .notes { grid-area: 3 / 1; margin-top: var(--space-lg); }
+    .actions { grid-area: 3 / 2; align-self: end; justify-content: flex-start; margin-top: var(--space-2xl); }
+  }
+</style>

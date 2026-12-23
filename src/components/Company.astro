@@ -1,0 +1,39 @@
+---
+import { Picture } from "astro:assets";
+import Section from "./Section.astro";
+import office from "../assets/office.jpg";
+import { objects } from "../data/site";
+---
+<Section id="company" rec="W-R007" class="company on-dark">
+  <div class="container grid">
+    <h2 id="company-title">Німецький характер&nbsp;— це&nbsp;продуманість і&nbsp;практичність</h2>
+    <div class="facts">
+      <p>ТОВ «БАУКОМФОРТ» зареєстроване 2017&nbsp;року в&nbsp;Івано-Франківську.</p>
+      <dl>
+        {objects.map((o) => <div><dt class="figure">{o.name}</dt><dd>{o.status}</dd></div>)}
+      </dl>
+    </div>
+    <figure>
+      <Picture src={office} formats={["avif", "webp"]} widths={[480, 760, 1280]} sizes="(min-width: 80rem) 760px, (min-width: 64rem) 57vw, 100vw" quality={60} alt="Рецепція офісу BAU Comfort: світлі стіни, дерев’яна стійка і синя панель зі знаком компанії" loading="lazy" decoding="async" />
+      <figcaption>Офіс BAU Comfort</figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .company { padding-block: var(--gap-section); background: var(--color-brand); color: var(--color-bg); }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  dl { margin-top: var(--space-xl); border-bottom: 1px solid currentColor; }
+  dl > div { display: flex; align-items: baseline; justify-content: space-between; column-gap: var(--space-md); padding-block: var(--space-md); border-top: 1px solid currentColor; }
+  figure :global(img) { width: 100%; }
+  figcaption { margin-top: var(--space-sm); font-size: var(--text-small); line-height: 1.4; }
+  @media (min-width: 64rem) {
+    .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-2xl); row-gap: var(--space-2xl); }
+    h2 { grid-column: 1 / -1; max-width: 18em; }
+    figure { grid-area: 2 / 1; }
+    .facts > p { font-size: 1.25rem; }
+    dl > div { padding-block: var(--space-lg); }
+    .facts { grid-area: 2 / 2; display: flex; flex-direction: column; justify-content: space-between; padding-bottom: calc(var(--text-small) * 1.4 + var(--space-sm)); }
+  }
+  @media (min-width: 90rem) { .grid { grid-template-columns: minmax(0, 760px) minmax(0, 1fr); } }
+</style>

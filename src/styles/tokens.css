@@ -1,0 +1,83 @@
+/* Hallmark · shape: the BAU mark as a measure, verticals on one ground line · genre: editorial · theme: custom · job: buy · idea: "The BAU mark becomes a measure: the page is built from verticals on one ground line, and every height means something" · vibe: "German order, bright orange, plain facts" · copy: verbatim
+ * paper: #EEF3F5 · accent: #F0562B · display: Fira Sans Condensed · body: Fira Sans · hero: three verticals in the proportion of the logo, offer in the orange middle, two equal entrances at the sides · nav: logo, five anchors with a short mark on the active one, phone number as text · footer: light low strip, logo with company code, two profiles, three future pages · imagery: client renders and one office photo · signature: the first screen assembles into the BAU mark; six Crystal Hills types stand as pillars by area
+ * axes: cool light/condensed grotesque/orange · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, two equal offers compete by design; the orange middle pillar holds the only headline and the only filled button of the first screen */
+/* Hallmark · waive 23 · posture: committed is declared in the stamp, orange is the middle pillar of the logo · the approved concept makes the brand orange a large plane carrying the headline, ink text on it is 5.02:1 */
+/* Hallmark · waive 44c · hero: three verticals named in the stamp, custom theme · side renders stand at 62.6% of the middle pillar as in the logo file, so their centre sits below the headline */
+/* Hallmark · answered F3 · h1, h2 and h3 take text-wrap: balance in global.css, component rules only place the heads */
+/* Hallmark · answered F4 · one call button in two inks: orange on light and graphite, ink on the orange pillar where orange would vanish */
+/* Source of values: design/concept.md (veon-concept and the design system section). */
+:root {
+  --color-bg: #EEF3F5;
+  --color-text: #0B1C26;
+  --color-text-2: #4A5F6B;
+  --color-accent: #F0562B;
+  --color-accent-ink: #0B1C26;
+  --color-accent-hover: color-mix(in oklab, #F0562B 86%, #EEF3F5);
+  --color-ink-hover: color-mix(in oklab, #0B1C26 86%, #EEF3F5);
+  --color-brand: #094463;
+  --color-line: #C5D3DA;
+  --color-graphite: #171A1B;
+  --color-amber: #D8AE7C;
+  --color-amber-dark: #8A6A45;
+  --color-on-graphite-2: #A9B4B8;
+  --color-focus: #0B1C26;
+
+  --font-display: "Fira Sans Condensed", "Fira Condensed Fallback", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Fira Sans", "Fira Fallback", system-ui, sans-serif;
+
+  --text-h1: clamp(1.9375rem, 9.6vw, 2.625rem);
+  --text-phone: clamp(2rem, 11vw, 4.5rem);
+  --text-h2: 2.25rem;
+  --text-figure: clamp(1.375rem, 6.4vw, 1.75rem);
+  --text-body: 1.0625rem;
+  --text-small: .9375rem;
+
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --space: 16px;
+  --gap: 12px;
+  --gap-section: 72px;
+  --gap-section-wide: 96px;
+
+  --radius: 0;
+  --container: 1328px;
+  --header-h: 60px;
+  --bar-h: 64px;
+  --ground: 2px;
+  --control: 52px;
+  --m2: 3px;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 400ms;
+  --dur-hero: 450ms;
+  --dur-short: 220ms;
+  --dur-micro: 120ms;
+
+  --z-raised: 10;
+  --z-nav: 300;
+  --z-tooltip: 600;
+}
+@media (min-width: 40rem) {
+  :root { --space: 32px; --gap: 20px; --gap-section: 96px; --gap-section-wide: 120px; --text-figure: 2.125rem; }
+}
+@media (min-width: 64rem) {
+  :root {
+    --text-h1: clamp(2.625rem, 4.17vw, 3.75rem);
+    --text-phone: clamp(4.5rem, 6.67vw, 6rem);
+    --text-h2: clamp(2.75rem, 3.9vw, 3.5rem);
+    --text-figure: clamp(2.125rem, 2.6vw, 2.5rem);
+    --text-body: 1.125rem;
+    --gap-section: 120px; --gap-section-wide: 144px;
+    --header-h: 72px; --bar-h: 0px; --m2: 3.5px;
+    --dur: 600ms; --dur-hero: 700ms;
+  }
+}
+@media (min-width: 80rem) { :root { --space: 56px; } }
